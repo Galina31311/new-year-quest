@@ -35,6 +35,7 @@
     transition: background 1s ease;
   }
   body.all-complete { background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #7c2d92 100%); }
+
   .aurora {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0;
     pointer-events: none; z-index: 0; opacity: 0.7; filter: blur(20px);
@@ -53,6 +54,7 @@
     66% { background-position: 100% 60%; filter: blur(22px) hue-rotate(-30deg) brightness(1.1); }
     100% { background-position: 30% 100%; filter: blur(20px) hue-rotate(20deg) brightness(1); }
   }
+
   .snowflake {
     position: fixed; top: -10px; color: white; font-size: 1em;
     user-select: none; pointer-events: none; z-index: 0;
@@ -62,42 +64,115 @@
     0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
     100% { transform: translateY(110vh) translateX(20px) rotate(360deg); opacity: 0.3; }
   }
-  .header { text-align: center; padding-top: 20px; z-index: 2; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+
+  .header { 
+    text-align: center; padding-top: 20px; z-index: 2; flex-shrink: 0; 
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
   .header h1 {
     margin: 0; font-family: 'Lobster', cursive; font-size: 28px; color: #fcd34d;
     text-shadow: 0 0 15px rgba(251,191,36,0.6), 2px 2px 4px rgba(0,0,0,0.5);
-    white-space: nowrap; letter-spacing: 0.5px; cursor: pointer; user-select: none; -webkit-user-select: none;
+    white-space: nowrap; letter-spacing: 0.5px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
   }
   .header-subtitle { font-size: 12px; color: var(--text-muted); font-style: italic; line-height: 1.3; }
-  .tree-container { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 380px; z-index: 2; flex: 1; min-height: 0; }
+
+  .tree-container { 
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; width: 100%; max-width: 380px; z-index: 2; flex: 1; min-height: 0;
+  }
   .tree-row { display: flex; justify-content: center; gap: 12px; width: 100%; }
   .tree-row:last-child { margin-top: 16px; }
-  .ball { width: 62px; height: 62px; border-radius: 50%; cursor: pointer; transition: transform 0.3s ease; position: relative; z-index: 2; pointer-events: auto; }
-  .ball-cap { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); width: 16px; height: 11px; z-index: 3; background: linear-gradient(to right, #b8860b, #ffd700, #daa520, #ffd700, #b8860b); border-radius: 3px 3px 2px 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.4); pointer-events: none; }
-  .ball-cap::before { content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%); width: 10px; height: 6px; border: 2px solid #ffd700; border-radius: 50%; background: transparent; }
-  .ball-cap::after { content: ''; position: absolute; top: 2px; left: 2px; right: 2px; height: 2px; background: repeating-linear-gradient(90deg, #b8860b 0px, #ffd700 2px, #b8860b 4px); border-radius: 1px; }
-  .ball-body { width: 100%; height: 100%; border-radius: 50%; position: relative; overflow: hidden; box-shadow: inset -8px -8px 20px rgba(0,0,0,0.5), inset 4px 4px 12px rgba(255,255,255,0.1), 0 6px 15px rgba(0,0,0,0.5); pointer-events: none; }
-  .ball-shine { position: absolute; top: 12%; left: 18%; width: 20px; height: 20px; background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 40%, transparent 70%); border-radius: 50%; z-index: 4; pointer-events: none; }
-  .ball-style-striped .ball-body::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, transparent 0px, transparent 10px, rgba(255,255,255,0.4) 10px, rgba(255,255,255,0.4) 20px); opacity: 0.6; }
-  .ball-style-swirl .ball-body::after { content: '❦'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 26px; color: rgba(255,255,255,0.7); z-index: 2; text-shadow: 0 0 5px rgba(255,255,255,0.5); }
-  .ball-style-snowflake .ball-body::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.6) 2px, transparent 2px), radial-gradient(circle at 60% 20%, rgba(255,255,255,0.5) 2px, transparent 2px), radial-gradient(circle at 80% 50%, rgba(255,255,255,0.7) 2px, transparent 2px), radial-gradient(circle at 30% 70%, rgba(255,255,255,0.4) 2px, transparent 2px), radial-gradient(circle at 70% 80%, rgba(255,255,255,0.6) 2px, transparent 2px); background-size: 25px 25px, 20px 20px, 30px 30px, 18px 18px, 24px 24px; opacity: 0.8; }
-  .ball-style-snowflake .ball-body::after { content: '❄'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 22px; color: rgba(255,255,255,0.8); z-index: 2; }
+  
+  .ball {
+    width: 62px; height: 62px; border-radius: 50%;
+    cursor: pointer; transition: transform 0.3s ease;
+    position: relative; z-index: 2; pointer-events: auto;
+  }
+  .ball-cap {
+    position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+    width: 16px; height: 11px; z-index: 3;
+    background: linear-gradient(to right, #b8860b, #ffd700, #daa520, #ffd700, #b8860b);
+    border-radius: 3px 3px 2px 2px; box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+    pointer-events: none;
+  }
+  .ball-cap::before {
+    content: ''; position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+    width: 10px; height: 6px; border: 2px solid #ffd700; border-radius: 50%;
+    background: transparent;
+  }
+  .ball-cap::after {
+    content: ''; position: absolute; top: 2px; left: 2px; right: 2px; height: 2px;
+    background: repeating-linear-gradient(90deg, #b8860b 0px, #ffd700 2px, #b8860b 4px);
+    border-radius: 1px;
+  }
+  .ball-body {
+    width: 100%; height: 100%; border-radius: 50%;
+    position: relative; overflow: hidden;
+    box-shadow: inset -8px -8px 20px rgba(0,0,0,0.5), inset 4px 4px 12px rgba(255,255,255,0.1), 0 6px 15px rgba(0,0,0,0.5);
+    pointer-events: none;
+  }
+  .ball-shine {
+    position: absolute; top: 12%; left: 18%;
+    width: 20px; height: 20px;
+    background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 40%, transparent 70%);
+    border-radius: 50%; z-index: 4; pointer-events: none;
+  }
+
+  .ball-style-striped .ball-body::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(45deg, transparent 0px, transparent 10px, rgba(255,255,255,0.4) 10px, rgba(255,255,255,0.4) 20px);
+    opacity: 0.6;
+  }
+  .ball-style-swirl .ball-body::after {
+    content: '❦'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 26px; color: rgba(255,255,255,0.7); z-index: 2;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+  }
+  .ball-style-snowflake .ball-body::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,0.6) 2px, transparent 2px),
+      radial-gradient(circle at 60% 20%, rgba(255,255,255,0.5) 2px, transparent 2px),
+      radial-gradient(circle at 80% 50%, rgba(255,255,255,0.7) 2px, transparent 2px),
+      radial-gradient(circle at 30% 70%, rgba(255,255,255,0.4) 2px, transparent 2px),
+      radial-gradient(circle at 70% 80%, rgba(255,255,255,0.6) 2px, transparent 2px);
+    background-size: 25px 25px, 20px 20px, 30px 30px, 18px 18px, 24px 24px;
+    opacity: 0.8;
+  }
+  .ball-style-snowflake .ball-body::after {
+    content: '❄'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 22px; color: rgba(255,255,255,0.8); z-index: 2;
+  }
+
   .ball.locked { cursor: not-allowed; opacity: 0.5; filter: grayscale(0.7); }
   .ball.locked .ball-body { background: radial-gradient(circle at 30% 30%, #475569, #1e293b) !important; }
   .ball.locked .ball-body::before, .ball.locked .ball-body::after { display: none; }
   .ball.locked .ball-shine { opacity: 0.3; }
   .ball.locked .ball-cap { background: linear-gradient(to right, #64748b, #94a3b8, #64748b); }
   .ball.locked .ball-cap::before { border-color: #94a3b8; }
+
   .ball.available { animation: float 3s ease-in-out infinite; }
-  .ball.available .ball-body { background: radial-gradient(circle at 30% 30%, #fcd34d, #b45309) !important; animation: shimmer-intense 2s ease-in-out infinite; box-shadow: inset -8px -8px 20px rgba(0,0,0,0.5), inset 4px 4px 12px rgba(255,255,255,0.2), 0 0 25px var(--available-glow), 0 0 45px var(--available-glow), 0 6px 15px rgba(0,0,0,0.5); }
+  .ball.available .ball-body {
+    background: radial-gradient(circle at 30% 30%, #fcd34d, #b45309) !important;
+    animation: shimmer-intense 2s ease-in-out infinite;
+    box-shadow: inset -8px -8px 20px rgba(0,0,0,0.5), inset 4px 4px 12px rgba(255,255,255,0.2), 0 0 25px var(--available-glow), 0 0 45px var(--available-glow), 0 6px 15px rgba(0,0,0,0.5);
+  }
   .ball.available .ball-body::before, .ball.available .ball-body::after { display: none; }
   .ball.available .ball-shine { animation: shine-move 2s ease-in-out infinite; }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
   @keyframes shimmer-intense { 0% { filter: brightness(1) saturate(1); } 25% { filter: brightness(1.4) saturate(1.3); } 50% { filter: brightness(1.1) saturate(1.1); } 75% { filter: brightness(1.5) saturate(1.4); } 100% { filter: brightness(1) saturate(1); } }
   @keyframes shine-move { 0%, 100% { opacity: 0.8; transform: scale(1); } 50% { opacity: 1; transform: scale(1.3); } }
+
   .ball.completed { animation: none; }
-  .ball.completed .ball-body { background: radial-gradient(circle at 30% 30%, #10b981, #047857) !important; box-shadow: inset -8px -8px 20px rgba(0,0,0,0.4), inset 4px 4px 12px rgba(255,255,255,0.3), 0 0 20px var(--completed-glow), 0 6px 15px rgba(0,0,0,0.4); }
+  .ball.completed .ball-body {
+    background: radial-gradient(circle at 30% 30%, #10b981, #047857) !important;
+    box-shadow: inset -8px -8px 20px rgba(0,0,0,0.4), inset 4px 4px 12px rgba(255,255,255,0.3), 0 0 20px var(--completed-glow), 0 6px 15px rgba(0,0,0,0.4);
+  }
   .ball.completed .ball-shine { opacity: 1; }
+
   .ball.igniting { animation: ignite 1s ease-out; }
   @keyframes ignite {
     0% { transform: scale(1); filter: brightness(1); }
@@ -106,28 +181,75 @@
     70% { transform: scale(1.15); filter: brightness(1.5); }
     100% { transform: scale(1); filter: brightness(1); }
   }
-  .spark { position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 100; animation: spark-fly 1s ease-out forwards; }
-  @keyframes spark-fly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
-  .countdown { font-family: 'Lobster', cursive; font-size: 28px; color: #fcd34d; font-weight: 400; text-align: center; z-index: 2; text-shadow: 0 0 15px rgba(251, 191, 36, 0.6), 2px 2px 4px rgba(0,0,0,0.5); flex-shrink: 0; padding: 12px 16px 16px; letter-spacing: 0.5px; white-space: nowrap; }
+
+  .spark {
+    position: fixed; width: 6px; height: 6px; border-radius: 50%;
+    pointer-events: none; z-index: 100;
+    animation: spark-fly 1s ease-out forwards;
+  }
+  @keyframes spark-fly {
+    0% { transform: translate(0, 0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+  }
+
+  .countdown {
+    font-family: 'Lobster', cursive; font-size: 28px; color: #fcd34d; font-weight: 400;
+    text-align: center; z-index: 2;
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.6), 2px 2px 4px rgba(0,0,0,0.5);
+    flex-shrink: 0; padding: 12px 16px 16px; letter-spacing: 0.5px; white-space: nowrap;
+  }
   .countdown .days-num { font-size: 32px; font-weight: 400; }
-  .final-message { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: calc(100% - 40px); max-width: 380px; z-index: 100; padding: 24px 20px; background: linear-gradient(135deg, rgba(30, 27, 75, 0.95), rgba(76, 29, 149, 0.95)); backdrop-filter: blur(10px); border-radius: 24px; border: 2px solid #fcd34d; text-align: center; display: none; box-shadow: 0 0 60px rgba(251, 191, 36, 0.6); }
+
+  .final-message {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: calc(100% - 40px); max-width: 380px; z-index: 100; padding: 24px 20px;
+    background: linear-gradient(135deg, rgba(30, 27, 75, 0.95), rgba(76, 29, 149, 0.95));
+    backdrop-filter: blur(10px); border-radius: 24px; border: 2px solid #fcd34d;
+    text-align: center; display: none; box-shadow: 0 0 60px rgba(251, 191, 36, 0.6);
+  }
   .final-message.show { display: block; animation: fadeIn 1s; transform: translate(-50%, -50%); }
-  .final-message h2 { margin: 0 0 12px 0; font-family: 'Lobster', cursive; font-size: 30px; color: #fcd34d; text-shadow: 0 0 15px rgba(251, 191, 36, 0.8); }
+  .final-message h2 { 
+    margin: 0 0 12px 0; font-family: 'Lobster', cursive; font-size: 30px; color: #fcd34d; 
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.8); 
+  }
   .final-message p { margin: 8px 0; font-size: 16px; line-height: 1.5; }
-  .final-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: var(--text-main); font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+  .final-close {
+    position: absolute; top: 12px; right: 12px;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); border: none;
+    color: var(--text-main); font-size: 18px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
   .final-close:active { transform: scale(0.9); background: rgba(255,255,255,0.2); }
+
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes fadeInModal { from { opacity: 0; transform: translateY(10px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  .modal-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9); backdrop-filter: blur(10px); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s; display: flex; align-items: flex-end; justify-content: center; }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.9); backdrop-filter: blur(10px);
+    z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
   .modal-overlay.show { opacity: 1; pointer-events: auto; }
-  .modal-content { background: #1e293b; width: 100%; max-width: 500px; border-radius: 24px 24px 0 0; border-top: 1px solid rgba(255,255,255,0.15); padding: 24px 20px 32px; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); max-height: 85vh; overflow-y: auto; position: relative; }
+  .modal-content {
+    background: #1e293b; width: 100%; max-width: 500px;
+    border-radius: 24px 24px 0 0; border-top: 1px solid rgba(255,255,255,0.15);
+    padding: 24px 20px 32px; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    max-height: 85vh; overflow-y: auto; position: relative;
+  }
   .modal-overlay.show .modal-content { transform: translateY(0); }
   .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .modal-title { font-size: 20px; font-weight: 700; color: #fcd34d; margin: 0; }
   .modal-close { background: rgba(255,255,255,0.1); border: none; color: var(--text-main); width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .task-desc { font-size: 16px; line-height: 1.5; margin-bottom: 16px; color: var(--text-main); text-align: center; }
   .input-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-  .code-input { width: 100%; background: rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 14px; color: var(--text-main); font-size: 18px; text-align: center; text-transform: uppercase; letter-spacing: 2px; outline: none; font-family: inherit; transition: all 0.3s; }
+  .code-input {
+    width: 100%; background: rgba(0,0,0,0.3); border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 12px; padding: 14px; color: var(--text-main); font-size: 18px;
+    text-align: center; text-transform: uppercase; letter-spacing: 2px; outline: none;
+    font-family: inherit; transition: all 0.3s;
+  }
   .code-input:focus { border-color: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.2); }
   .code-input.correct { border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.1); }
   .code-input.wrong { border-color: #ef4444; animation: shake 0.4s; }
@@ -139,34 +261,79 @@
   .clue-box.show { display: block; }
   .clue-title { font-size: 13px; color: #10b981; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; letter-spacing: 1px; }
   .clue-text { font-size: 18px; font-weight: 700; color: var(--text-main); line-height: 1.3; }
-  .santa-message { margin-top: 16px; padding: 16px; background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(153, 27, 27, 0.15)); border: 2px solid rgba(239, 68, 68, 0.4); border-radius: 16px; text-align: center; animation: fadeInModal 0.6s; }
-  .santa-header { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; font-size: 13px; color: #f87171; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .santa-message {
+    margin-top: 16px; padding: 16px;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.15), rgba(153, 27, 27, 0.15));
+    border: 2px solid rgba(239, 68, 68, 0.4); border-radius: 16px;
+    text-align: center; animation: fadeInModal 0.6s;
+  }
+  .santa-header {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 8px; font-size: 13px; color: #f87171;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+  }
   .santa-text { font-size: 15px; color: var(--text-main); line-height: 1.5; font-style: italic; }
-  .intro-overlay { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(10px); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.5s; display: flex; align-items: center; justify-content: center; padding: 20px; }
+
+  .intro-overlay {
+    position: fixed; inset: 0; background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(10px);
+    z-index: 2000; opacity: 0; pointer-events: none; transition: opacity 0.5s;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
   .intro-overlay.show { opacity: 1; pointer-events: auto; }
-  .scroll-container { max-width: 380px; width: 100%; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%); border-radius: 8px; padding: 32px 24px; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 30px rgba(180, 83, 9, 0.2); transform: scale(0.8); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); border: 3px solid #92400e; }
+  .scroll-container {
+    max-width: 380px; width: 100%;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #fcd34d 100%);
+    border-radius: 8px; padding: 32px 24px; position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 0 30px rgba(180, 83, 9, 0.2);
+    transform: scale(0.8); transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: 3px solid #92400e;
+  }
   .intro-overlay.show .scroll-container { transform: scale(1); }
-  .scroll-container::before, .scroll-container::after { content: ''; position: absolute; left: -10px; right: -10px; height: 18px; background: linear-gradient(to right, #92400e, #b45309, #92400e); border-radius: 10px; }
+  .scroll-container::before, .scroll-container::after {
+    content: ''; position: absolute; left: -10px; right: -10px; height: 18px;
+    background: linear-gradient(to right, #92400e, #b45309, #92400e); border-radius: 10px;
+  }
   .scroll-container::before { top: -10px; }
   .scroll-container::after { bottom: -10px; }
   .scroll-title { font-size: 24px; font-weight: 900; color: #7c2d12; text-align: center; margin-bottom: 12px; text-shadow: 1px 1px 2px rgba(255,255,255,0.5); }
   .scroll-text { font-size: 14px; line-height: 1.6; color: #451a03; text-align: center; font-family: Georgia, serif; margin-bottom: 18px; }
   .scroll-btn { width: 100%; padding: 12px; border-radius: 10px; border: none; background: linear-gradient(135deg, #dc2626, #991b1b); color: white; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 3px 12px rgba(220, 38, 38, 0.4); font-family: inherit; }
   .scroll-btn:active { transform: scale(0.98); }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: #1e293b; color: var(--text-main); padding: 12px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 8px 25px rgba(0,0,0,0.5); font-size: 13px; font-weight: 600; z-index: 3000; opacity: 0; transition: all 0.3s; pointer-events: none; max-width: 90%; text-align: center; }
+
+  .toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: #1e293b; color: var(--text-main);
+    padding: 12px 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    font-size: 13px; font-weight: 600; z-index: 3000;
+    opacity: 0; transition: all 0.3s; pointer-events: none;
+    max-width: 90%; text-align: center;
+  }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .confetti { position: fixed; width: 8px; height: 8px; top: -10px; z-index: 1500; pointer-events: none; animation: confetti-fall linear forwards; }
-  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+
+  .confetti {
+    position: fixed; width: 8px; height: 8px;
+    top: -10px; z-index: 1500; pointer-events: none;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
 </style>
 </head>
 <body>
+
 <div class="aurora"></div>
+
 <div class="header">
   <h1 id="headerTitle">12 шагов до Нового года</h1>
   <div class="header-subtitle">Твой личный маршрут новогодних приключений!</div>
 </div>
+
 <div class="tree-container" id="treeContainer"></div>
 <div class="countdown" id="countdown">Загрузка...</div>
+
 <div class="final-message" id="finalMessage">
   <button class="final-close" id="finalClose" title="Закрыть">✕</button>
   <h2>🎉 Ульяна, Поздравляю! 🎉</h2>
@@ -174,6 +341,7 @@
   <p style="margin-top: 12px;">Пусть Новый год принесёт тебе много радости и чудес! ✨</p>
   <p>Дед Мороз 🎅</p>
 </div>
+
 <div class="intro-overlay" id="introOverlay">
   <div class="scroll-container">
     <div class="scroll-title">🎅 Привет, Ульяна! 🎄</div>
@@ -184,6 +352,7 @@
     <button class="scroll-btn" id="introBtn">Начать приключение! 🚀</button>
   </div>
 </div>
+
 <div class="modal-overlay" id="modal">
   <div class="modal-content">
     <div class="modal-header">
@@ -193,22 +362,25 @@
     <div id="taskContent"></div>
   </div>
 </div>
+
 <div class="toast" id="toast"></div>
+
 <script>
 const TASKS = [
-  { id: 1, day: 9, hour: 9, letter: "В", title: "Шар 1: Снежный страж", type: "riddle", desc: "Жил я посреди двора, где играет детвора. Но от солнечных лучей превратился я в ручей. Кто я?", answer: ["СНЕГОВИК"], clue: "Сюрприз спрятан в чехле для очков!" },
-  { id: 2, day: 9, hour: 12, letter: "Р", title: "Шар 2: Новогоднее фото", type: "action", desc: "Найди новогоднюю игрушку или фигурку. Сделай с ней селфи. Покажи фото маме — она скажет тебе секретный код.", answer: ["СМЕХ"], clue: "Сюрприз ждет тебя на полке с обувью в прихожей!" },
-  { id: 3, day: 9, hour: 21, letter: "Е", title: "Шар 3: Новогодний киносеанс", type: "action", desc: "Выбери новогодний фильм или мультфильм и посмотри его. Когда закончишь, подойди к маме или папе — они дадут тебе секретный код.", answer: ["ПОПКОРН"], clue: "Сюрприз спрятан в шапке!" },
-  { id: 4, day: 10, hour: 9, letter: "М", title: "Шар 4: Ледяная загадка", type: "riddle", desc: "Растет она вниз головою, не летом растет, а зимою. Но солнце ее припечет — заплачет она и умрет. Что это?", answer: ["СОСУЛЬКА"], clue: "Сюрприз спрятан в специях!" },
-  { id: 5, day: 10, hour: 13, letter: "Я", title: "Шар 5: Звонок бабушке Тане", type: "action", desc: "Позвони бабушке Тане и спроси, как у нее дела. Поздравь её с наступающим Новым годом. Она скажет тебе секретный код.", answer: ["ВАРЕЖКА"], clue: "Сюрприз спрятан в холодильнике!" },
-  { id: 6, day: 10, hour: 17, letter: " ", title: "Шар 6: Укрась дом к Новому году", type: "action", desc: "Укрась дом к Новому году. Когда закончишь, подойди к маме — она даст тебе секретный код.", answer: ["ДОМ"], clue: "Сюрприз спрятан в коробке из-под настольных игр!" },
-  { id: 7, day: 11, hour: 9, letter: "Ч", title: "Шар 7: Зимняя загадка", type: "riddle", desc: "По полю рыщет, поет да свищет, деревья ломает, к земле пригибает. Что это?", answer: ["ВЬЮГА", "МЕТЕЛЬ"], clue: "Сюрприз спрятан в коробке с носками!" },
-  { id: 8, day: 11, hour: 13, letter: "У", title: "Шар 8: Снежный дизайнер", type: "action", desc: "Сделай 10 снежинок из бумаги. Когда закончишь, подойди к маме — она даст тебе секретный код.", answer: ["УЗОР"], clue: "Сюрприз спрятан в коробке на кухне!" },
-  { id: 9, day: 11, hour: 17, letter: "Д", title: "Шар 9: Слепой скульптор", type: "action", desc: "Закрой глаза. Слепи на ощупь снеговика. Покажи результат родителям, чтобы они назвали тебе секретный код.", answer: ["МОРКОВКА"], clue: "Сюрприз ждет тебя в кармане твоей куртки!" },
-  { id: 10, day: 12, hour: 9, letter: "Е", title: "Шар 10: Снежная загадка", type: "riddle", desc: "Он пушистый, серебристый, но рукой его не тронь. Станет капелькою чистой, как поймаешь на ладонь. Что это?", answer: ["СНЕГ", "СНЕЖИНКА"], clue: "Сюрприз спрятан в комнате за занавеской!" },
-  { id: 11, day: 12, hour: 13, letter: "С", title: "Шар 11: Главный кадр", type: "action", desc: "Собери всех вместе и сделай главное новогоднее фото этого года. Покажи его родителям, и они дадут тебе последний секретный код.", answer: ["СЕМЬЯ"], clue: "Твой подарок в портфеле!" },
-  { id: 12, day: 12, hour: 17, letter: "!", title: "Шар 12: Собери финальную фразу", type: "action", desc: "Собери все карточки с буквами и сложи из них финальную фразу. Это и есть твой секретный код!", answer: ["ВРЕМЯ ЧУДЕС!", "ВРЕМЯЧУДЕС!"], clue: "Снегурочка работает инкогнито. Она уже здесь, просто ты её пока не видишь. Подсказка: она рядом с тобой! 🤫🎁" }
+  { id: 1, day: 28, hour: 9, letter: "В", title: "Шар 1: Снежный страж", type: "riddle", desc: "Жил я посреди двора, где играет детвора. Но от солнечных лучей превратился я в ручей. Кто я?", answer: ["СНЕГОВИК"], clue: "Сюрприз спрятан в чехле для очков!" },
+  { id: 2, day: 28, hour: 12, letter: "Р", title: "Шар 2: Новогоднее фото", type: "action", desc: "Найди новогоднюю игрушку или фигурку. Сделай с ней селфи. Покажи фото маме — она скажет тебе секретный код.", answer: ["СМЕХ"], clue: "Сюрприз ждет тебя на полке с обувью в прихожей!" },
+  { id: 3, day: 28, hour: 21, letter: "Е", title: "Шар 3: Новогодний киносеанс", type: "action", desc: "Выбери новогодний фильм или мультфильм и посмотри его. Когда закончишь, подойди к маме или папе — они дадут тебе секретный код.", answer: ["ПОПКОРН"], clue: "Сюрприз спрятан в шапке!" },
+  { id: 4, day: 29, hour: 9, letter: "М", title: "Шар 4: Ледяная загадка", type: "riddle", desc: "Растет она вниз головою, не летом растет, а зимою. Но солнце ее припечет — заплачет она и умрет. Что это?", answer: ["СОСУЛЬКА"], clue: "Сюрприз спрятан в специях!" },
+  { id: 5, day: 29, hour: 13, letter: "Я", title: "Шар 5: Звонок бабушке Тане", type: "action", desc: "Позвони бабушке Тане и спроси, как у нее дела. Поздравь её с наступающим Новым годом. Она скажет тебе секретный код.", answer: ["ВАРЕЖКА"], clue: "Сюрприз спрятан в холодильнике!" },
+  { id: 6, day: 29, hour: 17, letter: " ", title: "Шар 6: Укрась дом к Новому году", type: "action", desc: "Укрась дом к Новому году. Когда закончишь, подойди к маме — она даст тебе секретный код.", answer: ["ДОМ"], clue: "Сюрприз спрятан в коробке из-под настольных игр!" },
+  { id: 7, day: 30, hour: 9, letter: "Ч", title: "Шар 7: Зимняя загадка", type: "riddle", desc: "По полю рыщет, поет да свищет, деревья ломает, к земле пригибает. Что это?", answer: ["ВЬЮГА", "МЕТЕЛЬ"], clue: "Сюрприз спрятан в коробке с носками!" },
+  { id: 8, day: 30, hour: 13, letter: "У", title: "Шар 8: Снежный дизайнер", type: "action", desc: "Сделай 10 снежинок из бумаги. Когда закончишь, подойди к маме — она даст тебе секретный код.", answer: ["УЗОР"], clue: "Сюрприз спрятан в коробке на кухне!" },
+  { id: 9, day: 30, hour: 17, letter: "Д", title: "Шар 9: Слепой скульптор", type: "action", desc: "Закрой глаза. Слепи на ощупь снеговика. Покажи результат родителям, чтобы они назвали тебе секретный код.", answer: ["МОРКОВКА"], clue: "Сюрприз ждет тебя в кармане твоей куртки!" },
+  { id: 10, day: 31, hour: 9, letter: "Е", title: "Шар 10: Снежная загадка", type: "riddle", desc: "Он пушистый, серебристый, но рукой его не тронь. Станет капелькою чистой, как поймаешь на ладонь. Что это?", answer: ["СНЕГ", "СНЕЖИНКА"], clue: "Сюрприз спрятан в комнате за занавеской!" },
+  { id: 11, day: 31, hour: 13, letter: "С", title: "Шар 11: Главный кадр", type: "action", desc: "Собери всех вместе и сделай главное новогоднее фото этого года. Покажи его родителям, и они дадут тебе последний секретный код.", answer: ["СЕМЬЯ"], clue: "Твой подарок в портфеле!" },
+  { id: 12, day: 31, hour: 17, letter: "!", title: "Шар 12: Собери финальную фразу", type: "action", desc: "Собери все карточки с буквами и сложи из них финальную фразу. Это и есть твой секретный код!", answer: ["ВРЕМЯ ЧУДЕС!", "ВРЕМЯЧУДЕС!"], clue: "Снегурочка работает инкогнито. Она уже здесь, просто ты её пока не видишь. Подсказка: она рядом с тобой! 🤫🎁" }
 ];
+
 const SANTA_MESSAGES = [
   "Хо-хо-хо! Отличная загадка, Ульяна! Снеговик — мой лучший помощник! 🎅",
   "Какое весёлое фото! У тебя отличное чувство юмора! ⭐",
@@ -223,12 +395,15 @@ const SANTA_MESSAGES = [
   "Отличное семейное фото! Пусть оно хранит самые тёплые воспоминания об этом годе! 📸❤️",
   "Ты собрала все буквы и разгадала главное волшебство! С Новым годом, Ульяна! 🎉🎄"
 ];
+
 const STORAGE_KEY = 'ny_tree_quests_final_v1';
 const INTRO_KEY = 'ny_quest_intro_v1';
 let completedTasks = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 let currentTaskId = null;
 const STYLES = ['striped', 'swirl', 'snowflake', 'striped', 'swirl', 'snowflake', 'striped', 'swirl', 'snowflake', 'striped', 'swirl', 'snowflake'];
+
 function vibrate(pattern = 100) { if (navigator.vibrate) { try { navigator.vibrate(pattern); } catch(e) {} } }
+
 function createSparks(x, y) {
   const colors = ['#fcd34d', '#10b981', '#ffffff', '#fbbf24', '#f472b6'];
   for (let i = 0; i < 14; i++) {
@@ -244,6 +419,7 @@ function createSparks(x, y) {
     setTimeout(() => spark.remove(), 1000);
   }
 }
+
 function startConfetti(count = 60) {
   const colors = ['#10b981', '#fcd34d', '#ef4444', '#3b82f6', '#ffffff', '#f472b6'];
   for (let i = 0; i < count; i++) {
@@ -260,35 +436,50 @@ function startConfetti(count = 60) {
     setTimeout(() => confetti.remove(), 4000);
   }
 }
+
 function showToast(msg) {
   const toast = document.getElementById('toast');
   toast.textContent = msg; toast.classList.add('show');
   setTimeout(() => toast.classList.remove('show'), 2500);
 }
-function requestNotificationPermission() { if ('Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch(e) {} } }
-function showNotification(title, body) { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) { try { new Notification(title, { body: body }); } catch(e) {} } }
+
+function requestNotificationPermission() {
+  if ('Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch(e) {} }
+}
+
+function showNotification(title, body) {
+  if ('Notification' in window && Notification.permission === 'granted' && document.hidden) { try { new Notification(title, { body: body }); } catch(e) {} }
+}
+
 function resetProgress() {
   localStorage.removeItem(STORAGE_KEY);
   localStorage.removeItem(INTRO_KEY);
   completedTasks = [];
   window._finalShown = false;
   document.getElementById('finalMessage').classList.remove('show');
-  document.getElementById('introOverlay').classList.remove('show');
   renderTree();
+  // Показываем интро-свиток заново после сброса
+  document.getElementById('introOverlay').classList.add('show');
   showToast('🔄 Прогресс сброшен! Начинаем заново.');
 }
+
 let titleTapCount = 0;
 let titleTapTimer = null;
 document.getElementById('headerTitle').addEventListener('click', () => {
   titleTapCount++;
-  if (titleTapCount === 1) { titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 800); }
-  else if (titleTapCount === 2) { showToast('👆 Ещё раз — сброс прогресса'); }
-  else if (titleTapCount >= 3) {
+  if (titleTapCount === 1) {
+    titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 800);
+  } else if (titleTapCount === 2) {
+    showToast('👆 Ещё раз — сброс прогресса');
+  } else if (titleTapCount >= 3) {
     clearTimeout(titleTapTimer);
     titleTapCount = 0;
-    if (confirm('🔄 Сбросить весь прогресс квеста?\n\nВсе открытые шары станут снова серыми.')) { resetProgress(); }
+    if (confirm('🔄 Сбросить весь прогресс квеста?\n\nВсе открытые шары станут снова серыми.')) {
+      resetProgress();
+    }
   }
 });
+
 let lastAvailableCount = 0;
 function checkForNewBalls() {
   const availableCount = TASKS.filter(t => getTaskStatus(t) === 'available').length;
@@ -298,19 +489,34 @@ function checkForNewBalls() {
   }
   lastAvailableCount = availableCount;
 }
-function isNewYearPassed() { const now = new Date(); return now.getMonth() === 0 && now.getDate() >= 1; }
+
+function isNewYearPassed() {
+  const now = new Date();
+  return now.getMonth() === 0 && now.getDate() >= 1;
+}
+
 function updateCountdown() {
   const now = new Date();
   const currentYear = now.getFullYear();
   const newYear = new Date(currentYear + 1, 0, 1, 0, 0, 0);
   const el = document.getElementById('countdown');
-  if (now.getMonth() === 0 && now.getDate() === 1) { el.innerHTML = `🎉 С Новым годом! 🎉`; return; }
-  if (now.getMonth() === 11 && now.getDate() === 31) { const hoursLeft = Math.ceil((newYear - now) / (1000 * 60 * 60)); el.innerHTML = `До Нового года: <span class="days-num">${hoursLeft}</span> ${getHoursWord(hoursLeft)}`; return; }
+  
+  if (now.getMonth() === 0 && now.getDate() === 1) { 
+    el.innerHTML = `🎉 С Новым годом! 🎉`; 
+    return; 
+  }
+  if (now.getMonth() === 11 && now.getDate() === 31) { 
+    const hoursLeft = Math.ceil((newYear - now) / (1000 * 60 * 60)); 
+    el.innerHTML = `До Нового года: <span class="days-num">${hoursLeft}</span> ${getHoursWord(hoursLeft)}`; 
+    return; 
+  }
   const days = Math.ceil((newYear - now) / (1000 * 60 * 60 * 24));
   el.innerHTML = `До Нового года: <span class="days-num">${days}</span> ${getDaysWord(days)}`;
 }
+
 function getDaysWord(n) { const last2 = n % 100, last1 = n % 10; if (last2 >= 11 && last2 <= 19) return 'дней'; if (last1 === 1) return 'день'; if (last1 >= 2 && last1 <= 4) return 'дня'; return 'дней'; }
 function getHoursWord(n) { const last2 = n % 100, last1 = n % 10; if (last2 >= 11 && last2 <= 19) return 'часов'; if (last1 === 1) return 'час'; if (last1 >= 2 && last1 <= 4) return 'часа'; return 'часов'; }
+
 function getTargetDate(task) { const year = new Date().getFullYear(); return new Date(year, 11, task.day, task.hour, 0, 0).getTime(); }
 function getTaskStatus(task) { if (completedTasks.includes(task.id)) return 'completed'; const now = Date.now(); if (now >= getTargetDate(task)) return 'available'; return 'locked'; }
 function getTimeMessage(task) {
@@ -320,6 +526,7 @@ function getTimeMessage(task) {
   if (todayStr === targetStr && now.getHours() < task.hour) return `Этот шаг откроется сегодня в ${task.hour}:00. Возвращайся позже!`;
   return `Этот шаг откроется ${task.day} декабря в ${task.hour}:00. Возвращайся позже!`;
 }
+
 function renderTree() {
   const container = document.getElementById('treeContainer');
   container.innerHTML = '';
@@ -348,6 +555,7 @@ function renderTree() {
   checkAllComplete();
   checkForNewBalls();
 }
+
 function showCompletedBall(task) {
   currentTaskId = task.id;
   document.getElementById('modalTitle').textContent = task.title;
@@ -358,18 +566,28 @@ function showCompletedBall(task) {
   `;
   document.getElementById('modal').classList.add('show');
 }
+
 function checkAllComplete() {
   if (completedTasks.length === TASKS.length) {
     document.body.classList.add('all-complete');
-    if (!isNewYearPassed()) { document.getElementById('finalMessage').classList.add('show'); }
-    if (!window._finalShown && !isNewYearPassed()) { window._finalShown = true; setTimeout(() => { startConfetti(150); }, 500); }
+    if (!isNewYearPassed()) {
+      document.getElementById('finalMessage').classList.add('show');
+    }
+    if (!window._finalShown && !isNewYearPassed()) {
+      window._finalShown = true;
+      setTimeout(() => { startConfetti(150); }, 500);
+    }
   } else {
     document.body.classList.remove('all-complete');
     document.getElementById('finalMessage').classList.remove('show');
     window._finalShown = false;
   }
 }
-document.getElementById('finalClose').addEventListener('click', () => { document.getElementById('finalMessage').classList.remove('show'); });
+
+document.getElementById('finalClose').addEventListener('click', () => {
+  document.getElementById('finalMessage').classList.remove('show');
+});
+
 function openModal(task) {
   currentTaskId = task.id;
   document.getElementById('modalTitle').textContent = task.title;
@@ -379,6 +597,7 @@ function openModal(task) {
   desc.className = 'task-desc';
   desc.textContent = task.desc;
   content.appendChild(desc);
+
   const inputGroup = document.createElement('div');
   inputGroup.className = 'input-group';
   inputGroup.innerHTML = `<input type="text" class="code-input" id="codeInput" placeholder="ВВЕДИ КОД" autocomplete="off"><button class="btn btn-primary" id="checkBtn">Проверить</button>`;
@@ -389,9 +608,12 @@ function openModal(task) {
     const btn = document.getElementById('checkBtn');
     if (btn) btn.addEventListener('click', checkAnswer);
   }, 100);
+
   document.getElementById('modal').classList.add('show');
 }
+
 function closeModal() { document.getElementById('modal').classList.remove('show'); currentTaskId = null; }
+
 function checkAnswer() {
   const input = document.getElementById('codeInput');
   if (!input) return;
@@ -402,13 +624,14 @@ function checkAnswer() {
     input.classList.add('correct'); input.disabled = true;
     const btn = document.getElementById('checkBtn'); if (btn) btn.style.display = 'none';
     showSuccess(task);
-  } else {
-    input.classList.add('wrong');
-    setTimeout(() => input.classList.remove('wrong'), 400);
-    input.value = '';
-    input.focus();
+  } else { 
+    input.classList.add('wrong'); 
+    setTimeout(() => input.classList.remove('wrong'), 400); 
+    input.value = ''; 
+    input.focus(); 
   }
 }
+
 function showSuccess(task) {
   const ballEl = document.querySelector(`.ball[data-task-id="${task.id}"]`);
   if (ballEl) {
@@ -435,8 +658,10 @@ function showSuccess(task) {
     setTimeout(() => renderTree(), 600);
   }
 }
+
 document.getElementById('modalClose').addEventListener('click', closeModal);
 document.getElementById('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+
 function createSnowflakes() {
   const symbols = ['❄', '❅', '❆', '•'];
   for (let i = 0; i < 30; i++) {
@@ -451,8 +676,17 @@ function createSnowflakes() {
     document.body.appendChild(flake);
   }
 }
-function checkIntro() { if (!localStorage.getItem(INTRO_KEY)) { setTimeout(() => { document.getElementById('introOverlay').classList.add('show'); }, 500); } }
-document.getElementById('introBtn').addEventListener('click', () => { localStorage.setItem(INTRO_KEY, '1'); document.getElementById('introOverlay').classList.remove('show'); requestNotificationPermission(); });
+
+function checkIntro() {
+  if (!localStorage.getItem(INTRO_KEY)) { setTimeout(() => { document.getElementById('introOverlay').classList.add('show'); }, 500); }
+}
+
+document.getElementById('introBtn').addEventListener('click', () => {
+  localStorage.setItem(INTRO_KEY, '1');
+  document.getElementById('introOverlay').classList.remove('show');
+  requestNotificationPermission();
+});
+
 updateCountdown();
 setInterval(updateCountdown, 1000);
 setInterval(renderTree, 30000);
