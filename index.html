@@ -367,12 +367,12 @@
 
 <script>
 const TASKS = [
-  { id: 1, day: 28, hour: 9, letter: "В", title: "Шар 1: Снежный страж", type: "riddle", desc: "Жил я посреди двора, где играет детвора. Но от солнечных лучей превратился я в ручей. Кто я?", answer: ["СНЕГОВИК"], clue: "Сюрприз спрятан в чехле для очков!" },
+  { id: 1, day: 28, hour: 9, letter: "В", title: "Шар 1: Снежный страж", type: "riddle", desc: "Жил я посреди двора, где играет детвора. Но от солнечных лучей превратился я в ручей. Кто я?", answer: ["СНЕГОВИК"], clue: "Сюрприз спрятан на подоконнике на кухне!" },
   { id: 2, day: 28, hour: 12, letter: "Р", title: "Шар 2: Новогоднее фото", type: "action", desc: "Найди новогоднюю игрушку или фигурку. Сделай с ней селфи. Покажи фото маме — она скажет тебе секретный код.", answer: ["СМЕХ"], clue: "Сюрприз ждет тебя на полке с обувью в прихожей!" },
-  { id: 3, day: 28, hour: 21, letter: "Е", title: "Шар 3: Новогодний киносеанс", type: "action", desc: "Выбери новогодний фильм или мультфильм и посмотри его. Когда закончишь, подойди к маме или папе — они дадут тебе секретный код.", answer: ["ПОПКОРН"], clue: "Сюрприз спрятан в шапке!" },
+  { id: 3, day: 28, hour: 20, letter: "Е", title: "Шар 3: Новогодний киносеанс", type: "action", desc: "Выбери новогодний фильм или мультфильм и посмотри его. Когда закончишь, подойди к маме или папе — они дадут тебе секретный код.", answer: ["ПОПКОРН"], clue: "Сюрприз спрятан в шапке!" },
   { id: 4, day: 29, hour: 9, letter: "М", title: "Шар 4: Ледяная загадка", type: "riddle", desc: "Растет она вниз головою, не летом растет, а зимою. Но солнце ее припечет — заплачет она и умрет. Что это?", answer: ["СОСУЛЬКА"], clue: "Сюрприз спрятан в специях!" },
   { id: 5, day: 29, hour: 13, letter: "Я", title: "Шар 5: Звонок бабушке Тане", type: "action", desc: "Позвони бабушке Тане и спроси, как у нее дела. Поздравь её с наступающим Новым годом. Она скажет тебе секретный код.", answer: ["ВАРЕЖКА"], clue: "Сюрприз спрятан в холодильнике!" },
-  { id: 6, day: 29, hour: 17, letter: " ", title: "Шар 6: Укрась дом к Новому году", type: "action", desc: "Укрась дом к Новому году. Когда закончишь, подойди к маме — она даст тебе секретный код.", answer: ["ДОМ"], clue: "Сюрприз спрятан в коробке из-под настольных игр!" },
+  { id: 6, day: 29, hour: 21, letter: " ", title: "Шар 6: Укрась дом к Новому году", type: "action", desc: "Укрась дом к Новому году. Когда закончишь, подойди к маме — она даст тебе секретный код.", answer: ["ДОМ"], clue: "Сюрприз спрятан в коробке из-под настольных игр!" },
   { id: 7, day: 30, hour: 9, letter: "Ч", title: "Шар 7: Зимняя загадка", type: "riddle", desc: "По полю рыщет, поет да свищет, деревья ломает, к земле пригибает. Что это?", answer: ["ВЬЮГА", "МЕТЕЛЬ"], clue: "Сюрприз спрятан в коробке с носками!" },
   { id: 8, day: 30, hour: 13, letter: "У", title: "Шар 8: Снежный дизайнер", type: "action", desc: "Сделай 10 снежинок из бумаги. Когда закончишь, подойди к маме — она даст тебе секретный код.", answer: ["УЗОР"], clue: "Сюрприз спрятан в коробке на кухне!" },
   { id: 9, day: 30, hour: 17, letter: "Д", title: "Шар 9: Слепой скульптор", type: "action", desc: "Закрой глаза. Слепи на ощупь снеговика. Покажи результат родителям, чтобы они назвали тебе секретный код.", answer: ["МОРКОВКА"], clue: "Сюрприз ждет тебя в кармане твоей куртки!" },
@@ -443,13 +443,8 @@ function showToast(msg) {
   setTimeout(() => toast.classList.remove('show'), 2500);
 }
 
-function requestNotificationPermission() {
-  if ('Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch(e) {} }
-}
-
-function showNotification(title, body) {
-  if ('Notification' in window && Notification.permission === 'granted' && document.hidden) { try { new Notification(title, { body: body }); } catch(e) {} }
-}
+function requestNotificationPermission() { if ('Notification' in window && Notification.permission === 'default') { try { Notification.requestPermission(); } catch(e) {} } }
+function showNotification(title, body) { if ('Notification' in window && Notification.permission === 'granted' && document.hidden) { try { new Notification(title, { body: body }); } catch(e) {} } }
 
 function resetProgress() {
   localStorage.removeItem(STORAGE_KEY);
@@ -458,7 +453,6 @@ function resetProgress() {
   window._finalShown = false;
   document.getElementById('finalMessage').classList.remove('show');
   renderTree();
-  // Показываем интро-свиток заново после сброса
   document.getElementById('introOverlay').classList.add('show');
   showToast('🔄 Прогресс сброшен! Начинаем заново.');
 }
@@ -467,16 +461,12 @@ let titleTapCount = 0;
 let titleTapTimer = null;
 document.getElementById('headerTitle').addEventListener('click', () => {
   titleTapCount++;
-  if (titleTapCount === 1) {
-    titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 800);
-  } else if (titleTapCount === 2) {
-    showToast('👆 Ещё раз — сброс прогресса');
-  } else if (titleTapCount >= 3) {
+  if (titleTapCount === 1) { titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 800); }
+  else if (titleTapCount === 2) { showToast('👆 Ещё раз — сброс прогресса'); }
+  else if (titleTapCount >= 3) {
     clearTimeout(titleTapTimer);
     titleTapCount = 0;
-    if (confirm('🔄 Сбросить весь прогресс квеста?\n\nВсе открытые шары станут снова серыми.')) {
-      resetProgress();
-    }
+    if (confirm('🔄 Сбросить весь прогресс квеста?\n\nВсе открытые шары станут снова серыми.')) { resetProgress(); }
   }
 });
 
@@ -490,26 +480,15 @@ function checkForNewBalls() {
   lastAvailableCount = availableCount;
 }
 
-function isNewYearPassed() {
-  const now = new Date();
-  return now.getMonth() === 0 && now.getDate() >= 1;
-}
+function isNewYearPassed() { const now = new Date(); return now.getMonth() === 0 && now.getDate() >= 1; }
 
 function updateCountdown() {
   const now = new Date();
   const currentYear = now.getFullYear();
   const newYear = new Date(currentYear + 1, 0, 1, 0, 0, 0);
   const el = document.getElementById('countdown');
-  
-  if (now.getMonth() === 0 && now.getDate() === 1) { 
-    el.innerHTML = `🎉 С Новым годом! 🎉`; 
-    return; 
-  }
-  if (now.getMonth() === 11 && now.getDate() === 31) { 
-    const hoursLeft = Math.ceil((newYear - now) / (1000 * 60 * 60)); 
-    el.innerHTML = `До Нового года: <span class="days-num">${hoursLeft}</span> ${getHoursWord(hoursLeft)}`; 
-    return; 
-  }
+  if (now.getMonth() === 0 && now.getDate() === 1) { el.innerHTML = `🎉 С Новым годом! 🎉`; return; }
+  if (now.getMonth() === 11 && now.getDate() === 31) { const hoursLeft = Math.ceil((newYear - now) / (1000 * 60 * 60)); el.innerHTML = `До Нового года: <span class="days-num">${hoursLeft}</span> ${getHoursWord(hoursLeft)}`; return; }
   const days = Math.ceil((newYear - now) / (1000 * 60 * 60 * 24));
   el.innerHTML = `До Нового года: <span class="days-num">${days}</span> ${getDaysWord(days)}`;
 }
@@ -570,13 +549,8 @@ function showCompletedBall(task) {
 function checkAllComplete() {
   if (completedTasks.length === TASKS.length) {
     document.body.classList.add('all-complete');
-    if (!isNewYearPassed()) {
-      document.getElementById('finalMessage').classList.add('show');
-    }
-    if (!window._finalShown && !isNewYearPassed()) {
-      window._finalShown = true;
-      setTimeout(() => { startConfetti(150); }, 500);
-    }
+    if (!isNewYearPassed()) { document.getElementById('finalMessage').classList.add('show'); }
+    if (!window._finalShown && !isNewYearPassed()) { window._finalShown = true; setTimeout(() => { startConfetti(150); }, 500); }
   } else {
     document.body.classList.remove('all-complete');
     document.getElementById('finalMessage').classList.remove('show');
@@ -584,9 +558,7 @@ function checkAllComplete() {
   }
 }
 
-document.getElementById('finalClose').addEventListener('click', () => {
-  document.getElementById('finalMessage').classList.remove('show');
-});
+document.getElementById('finalClose').addEventListener('click', () => { document.getElementById('finalMessage').classList.remove('show'); });
 
 function openModal(task) {
   currentTaskId = task.id;
@@ -597,7 +569,6 @@ function openModal(task) {
   desc.className = 'task-desc';
   desc.textContent = task.desc;
   content.appendChild(desc);
-
   const inputGroup = document.createElement('div');
   inputGroup.className = 'input-group';
   inputGroup.innerHTML = `<input type="text" class="code-input" id="codeInput" placeholder="ВВЕДИ КОД" autocomplete="off"><button class="btn btn-primary" id="checkBtn">Проверить</button>`;
@@ -608,7 +579,6 @@ function openModal(task) {
     const btn = document.getElementById('checkBtn');
     if (btn) btn.addEventListener('click', checkAnswer);
   }, 100);
-
   document.getElementById('modal').classList.add('show');
 }
 
@@ -624,11 +594,11 @@ function checkAnswer() {
     input.classList.add('correct'); input.disabled = true;
     const btn = document.getElementById('checkBtn'); if (btn) btn.style.display = 'none';
     showSuccess(task);
-  } else { 
-    input.classList.add('wrong'); 
-    setTimeout(() => input.classList.remove('wrong'), 400); 
-    input.value = ''; 
-    input.focus(); 
+  } else {
+    input.classList.add('wrong');
+    setTimeout(() => input.classList.remove('wrong'), 400);
+    input.value = '';
+    input.focus();
   }
 }
 
@@ -677,15 +647,9 @@ function createSnowflakes() {
   }
 }
 
-function checkIntro() {
-  if (!localStorage.getItem(INTRO_KEY)) { setTimeout(() => { document.getElementById('introOverlay').classList.add('show'); }, 500); }
-}
+function checkIntro() { if (!localStorage.getItem(INTRO_KEY)) { setTimeout(() => { document.getElementById('introOverlay').classList.add('show'); }, 500); } }
 
-document.getElementById('introBtn').addEventListener('click', () => {
-  localStorage.setItem(INTRO_KEY, '1');
-  document.getElementById('introOverlay').classList.remove('show');
-  requestNotificationPermission();
-});
+document.getElementById('introBtn').addEventListener('click', () => { localStorage.setItem(INTRO_KEY, '1'); document.getElementById('introOverlay').classList.remove('show'); requestNotificationPermission(); });
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
